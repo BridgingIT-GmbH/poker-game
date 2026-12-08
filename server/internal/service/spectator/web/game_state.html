@@ -21,6 +21,7 @@
             {{ if .Scored }}<span class="action score">{{ printf "%+d" .Score }}</span>{{ end }}
             {{ else }}{{ with .LastAction }}<span class="action">{{ . }}</span>{{ else }}&nbsp;{{ end }}{{ end }}
         </div>
+        <div class="player-hand">{{ with .HandLabel }}{{ . }}{{ else }}&nbsp;{{ end }}</div>
     </div>
     {{ else }}
     <p>No players yet</p>

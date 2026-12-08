@@ -14,7 +14,7 @@ const (
 	registerMessage   = "REGISTER_SPECTATOR;abc"
 	// winnerDelay is the pause after the winners are revealed (SCORE message), so
 	// the result stays visible longer before the next round starts.
-	winnerDelay = 15 * time.Second
+	winnerDelay = 10 * time.Second
 	// playbackDelay is the pause between two replayed messages, so the game state
 	// fills up gradually instead of all at once.
 	playbackDelay = 2 * time.Second

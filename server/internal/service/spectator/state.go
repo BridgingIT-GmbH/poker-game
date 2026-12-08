@@ -23,6 +23,18 @@ type PlayerView struct {
 	// Scored tells whether the player was listed in the SCORE message.
 	Score  int64
 	Scored bool
+	// HandValue holds the hand category (e.g. "FULL_HOUSE") revealed at showdown.
+	HandValue string
+}
+
+// HandLabel returns the hand value in a human-readable form (e.g. "Full House").
+func (p PlayerView) HandLabel() string {
+	words := strings.Fields(strings.ReplaceAll(strings.ToLower(p.HandValue), "_", " "))
+	for i, w := range words {
+		words[i] = strings.ToUpper(w[:1]) + w[1:]
+	}
+
+	return strings.Join(words, " ")
 }
 
 type GameState struct {
@@ -52,6 +64,7 @@ const (
 	roundStartedParts    = 3
 	minBlindPlayers      = 2
 	scoreEntryParts      = 3
+	handValueEntryParts  = 4
 	minScoreEntryParts   = 2
 	holeCardCount        = 2
 )
@@ -177,9 +190,10 @@ func (h *Hub) broadcast(snapshot GameState) {
 	}
 }
 
-// applyScore processes SCORE entries of the form "player:score:card1,card2"
-// (showdown) or "player:score" (everybody else folded). All players with the
-// highest score are marked as winners; revealed hole cards are stored.
+// applyScore processes SCORE entries of the form "player:score:card1,card2:hand_value"
+// (showdown) or "player:score" (everybody else folded); cards and hand value are
+// optional. All players with the highest score are marked as winners; revealed
+// hole cards and hand values are stored.
 func (h *Hub) applyScore(entries []string) {
 	scores := make(map[*PlayerView]int64, len(entries))
 
@@ -206,6 +220,10 @@ func (h *Hub) applyScore(entries []string) {
 
 		if cards := splitList(fields[2]); len(cards) == holeCardCount {
 			player.Cards = cards
+		}
+
+		if len(fields) >= handValueEntryParts {
+			player.HandValue = strings.TrimSpace(fields[3])
 		}
 	}
 
@@ -248,6 +266,7 @@ func (h *Hub) snapshotLocked() GameState {
 			Winner:     p.Winner,
 			Score:      p.Score,
 			Scored:     p.Scored,
+			HandValue:  p.HandValue,
 		}
 	}
 
