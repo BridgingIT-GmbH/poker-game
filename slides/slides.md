@@ -29,9 +29,24 @@ Max Edinger / Yiwei Liu / Marcel Schneider
 
 ---
 layout: two-cols
-layoutClass: "gap-6 !grid-cols-[2fr_1fr]"
+layoutClass: "relative gap-6 !grid-cols-[2fr_1fr]"
 ---
+
 # Ziel für heute
+
+- Alle implementieren auf Basis eines der Starter-Clients einen eigenen Poker-Bot.
+- Die Poker-Bots treten von Beginn an fortlaufend gegeneinander an und sammeln Punkte.
+- Inkrementelles Vorgehen ist Trumpf: Bots in kleinen Schritten verbessern und live schalten.
+- Das Abschneiden der Bots in den Pokerrunden kann ständig mitverfolgt werden.
+- Die erste halbe Stunde nach dem Intro: ohne KI-Nutzung.
+
+::right::
+
+<img src="/img/intro.jpeg" alt="Poker Intro" style="position: absolute; top: 0; right: 0; width: 33.333%; height: 100%; object-fit: cover;">
+
+---
+layout: two-cols
+layoutClass: "gap-6 !grid-cols-[2fr_1fr]"
 ---
 
 # Inspiration und Motivation
@@ -40,7 +55,7 @@ layoutClass: "gap-6 !grid-cols-[2fr_1fr]"
 
 |          |                                                                                                |
 |----------|------------------------------------------------------------------------------------------------|
-| **2011** | Poker Coding Contest von *Nicolas Botzet* and *Steven Collins* (SoCraTes Konferenz)            |
+| **2011** | Poker Coding Contest von *Nicolas Botzet* und *Steven Collins* (SoCraTes-Konferenz)            |
 | **2012** | Umsetzung derselben Idee für Mäxchen von *Conrad Thrukal*                                      |
 | **2023** | Mäxchen Coding Contest am Weihnachts-Unitworkshop der Fullstack-Ninjas                         |
 | **2026** | Neuimplementierung Pokerumgebung nach den beiden Vorbildern zum Wissensaufbau Go und AI-Coding |
@@ -53,110 +68,34 @@ layoutClass: "gap-6 !grid-cols-[2fr_1fr]"
 layout: center
 ---
 
-<img src="/img/hands.jpeg" alt="Poker Hands" class="w-80% mx-auto" >
-
----
-layout: center
----
-
-# Poker Aufbau
+# Aufbau der Poker-Umgebung
 
 <img src="/img/components.svg" alt="Komponenten" class="w-65% mx-auto">
 
 ---
+
+# Spielregeln
+
+- Wir spielen **Texas Hold'em** mit 2 Handkarten und 5 gemeinsamen Board-Karten.
+- Mögliche Spieleraktionen in einer Setzrunde: `CHECK`, `CALL`, `RAISE`, `FOLD`.
+  - Starter-Clients für **Go, Java und TypeScript** machen initial immer einen `CALL`.
+  - Ungültige Spieleraktionen führen zu einem Auto-`FOLD` vom Server.
+- Maximal ein `RAISE` pro Spieler und Setzrunde, immer um einen Big Blind, kein All-in.
+- Pro Runde: zufällige Spielerreihenfolge und ein Startguthaben von 1.000 Chips.
+- **Big Blind** und **Small Blind** werden vom Server automatisch eingezogen.
+- Kartennotation aus Wert + Farbe, z. B. `As` (Pik-Ass), `Th` (Herz-Zehn).
+- Im **Spectator** wird aus Gewinnen und Verlusten der Spieler eine Gesamtwertung berechnet.
+- Ausführliche Variante siehe `README.md` und `MESSAGES.md` im Repository.
+
+---
 layout: center
 ---
 
 <img src="/img/hands.jpeg" alt="Poker Hands" class="w-80% mx-auto" >
 
 ---
-layout: two-cols
-layoutClass: gap-16
----
 
-# Table of contents
+# Demo
 
-You can use the `Toc` component to generate a table of contents for your slides:
-
-```html
-<Toc minDepth="1" maxDepth="1" />
-```
-
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
-
-::right::
-
-<Toc text-sm minDepth="1" maxDepth="2" />
 
 ---
-
-# Components
-
-<div grid="~ cols-2 gap-4">
-<div>
-
-You can use Vue components directly inside your slides.
-
-We have provided a few built-in components like `<Tweet/>`, `<BlueSky/>`, and `<Youtube/>` that you can use directly. And adding your custom components is also super easy.
-
-```html
-<Counter :count="10" />
-```
-
-<!-- ./components/Counter.vue -->
-<Counter :count="10" m="t-4" />
-
-Check out [the guides](https://sli.dev/builtin/components.html) for more.
-
-</div>
-<div>
-
-```html
-<Tweet id="1390115482657726468" />
-```
-
-<Tweet id="1390115482657726468" scale="0.65" />
-
-</div>
-</div>
-
-<!--
-Presenter note with **bold**, *italic*, and ~~striked~~ text.
-
-Also, HTML elements are valid:
-<div class="flex w-full">
-  <span style="flex-grow: 1;">Left content</span>
-  <span>Right content</span>
-</div>
--->
-
----
-class: px-20
----
-
-# Themes
-
-Slidev comes with powerful theming support. Themes can provide styles, layouts, components, or even configurations for tools. Switching between themes by just **one edit** in your frontmatter:
-
-<div grid="~ cols-2 gap-2" m="t-2">
-
-```yaml
----
-theme: default
----
-```
-
-```yaml
----
-theme: seriph
----
-```
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-default/01.png?raw=true" alt="">
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-seriph/01.png?raw=true" alt="">
-
-</div>
-
-Read more about [How to use a theme](https://sli.dev/guide/theme-addon#use-theme) and
-check out the [Awesome Themes Gallery](https://sli.dev/resources/theme-gallery).
