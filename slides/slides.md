@@ -88,6 +88,14 @@ layout: center
 - Ausführliche Variante siehe `README.md` und `MESSAGES.md` im Repository.
 
 ---
+clicks: 30
+---
+
+# UDP-Nachrichtenaustausch
+
+<UdpAblauf :clicks="$clicks" />
+
+---
 layout: center
 ---
 
@@ -96,6 +104,5 @@ layout: center
 ---
 
 # Demo
-
 
 ---
