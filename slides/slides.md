@@ -73,6 +73,20 @@ layout: center
 <img src="/img/components.svg" alt="Komponenten" class="w-65% mx-auto">
 
 ---
+clicks: 30
+---
+
+# UDP-Nachrichtenaustausch
+
+<UdpAblauf :clicks="$clicks" />
+
+---
+layout: center
+---
+
+<img src="/img/hands.jpeg" alt="Poker Hands" class="w-80% mx-auto" >
+
+---
 
 # Spielregeln
 
@@ -86,12 +100,6 @@ layout: center
 - Kartennotation aus Wert + Farbe, z. B. `As` (Pik-Ass), `Th` (Herz-Zehn).
 - Im **Spectator** wird aus Gewinnen und Verlusten der Spieler eine Gesamtwertung berechnet.
 - Ausführliche Variante siehe `README.md` und `MESSAGES.md` im Repository.
-
----
-layout: center
----
-
-<img src="/img/hands.jpeg" alt="Poker Hands" class="w-80% mx-auto" >
 
 ---
 

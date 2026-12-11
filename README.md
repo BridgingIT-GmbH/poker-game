@@ -13,11 +13,11 @@ Spiellogik und kommuniziert mit den Bots über UDP.
    - [Go-Client](go-client/README.md)
    - [Java-Client](java-client/README.md)
    - [TypeScript-Client](ts-client/README.md)
-2. **Eigene Strategie implementieren**, indem die Entscheidungslogik des
+2. Mit dem Bot am (bereits laufenden) Server anmelden – die
+     Server-Adresse wird beim Start des Clients angegeben.
+3. **Eigene Strategie implementieren**, indem die Entscheidungslogik des
    jeweiligen Clients angepasst wird (siehe verlinkte Client-READMEs für
    Details zu Struktur, Bauen und Starten).
-3. Mit dem Bot am (bereits laufenden) Server anmelden – die
-   Server-Adresse wird beim Start des Clients angegeben.
 
 ## Protokoll
 
